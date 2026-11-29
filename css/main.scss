@@ -3,68 +3,391 @@
 ---
 @charset "utf-8";
 
+// Self-hosted variable fonts (latin subset, from Google Fonts, OFL)
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/newsreader.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/fraunces.woff2") format("woff2");
+}
 
-.actual-table {
-  table {
-    margin: 10px;
-  }
+// Plain, craigslist-ish: one column, system serif, underlined links.
 
-  th {
-    background-color: #D3D3D3;
-  }
+$body: Newsreader, Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+$serif: $body;
+$display: Fraunces, Newsreader, Charter, Georgia, serif;
+$mono:  ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  th, td {
-    border-bottom: 1px solid #ddd;
-    border-right: 1px solid #ddd;
-    padding: 10px;
-    text-align: left;
+$text:      #1a1a1a;
+$muted:     unquote("color-mix(in srgb, currentColor 62%, transparent)");
+$rule:      unquote("color-mix(in srgb, currentColor 20%, transparent)");
+$wash:      unquote("color-mix(in srgb, currentColor 6%, transparent)");
+$link:      #0000cc;
+$visited:   #551a8b;
+$measure:   40rem;
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: $text;
+  font: 20px/1.6 $body;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+.wrapper {
+  max-width: $measure;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- header / footer ---------- */
+
+.header {
+  max-width: $measure;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 0.75rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  margin-right: auto;
+  &, &:visited { color: inherit; text-decoration: none; }
+  &:hover { text-decoration: underline; }
+}
+
+.site-title .mark { height: 1.9em; width: auto; flex: none; }
+
+// the centaur walks when you hover the title
+@keyframes c-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes c-bob   { from { transform: translateY(0); }  to { transform: translateY(-1.3px); } }
+@keyframes c-flicker { from { transform: scale(1, 0.88) rotate(-4deg); } to { transform: scale(0.92, 1.1) rotate(4deg); } }
+@keyframes c-pulse   { from { opacity: 0.75; } to { opacity: 1; } }
+@keyframes c-wag   { from { transform: rotate(-5deg); }  to { transform: rotate(5deg); } }
+
+.site-title:hover .mark {
+  .c-leg  { animation: c-swing 0.3s ease-in-out infinite alternate; }
+  .c-hind-b, .c-fore-a { animation-direction: alternate-reverse; }
+  .c-all  { animation: c-bob 0.3s ease-in-out infinite alternate; }
+  .c-tail { animation: c-wag 0.6s ease-in-out infinite alternate; }
+  .c-flame { animation: c-flicker 0.22s ease-in-out infinite alternate; }
+  .c-glow { animation: c-pulse 0.4s ease-in-out infinite alternate; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-title:hover .mark * { animation: none; }
+}
+
+.nav a {
+  margin-left: 1rem;
+  &:first-child { margin-left: 0; }
+  &.current { color: inherit; text-decoration: none; font-weight: 700; }
+}
+
+.social-links {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  img { width: 16px; height: 16px; opacity: 0.55; vertical-align: -2px; }
+  a:hover img { opacity: 1; }
+}
+
+.footer {
+  max-width: $measure;
+  margin: 4rem auto 3rem;
+  padding: 1rem 1.25rem 0;
+  border-top: 1px solid $rule;
+  font-size: 0.8rem;
+  color: $muted;
+  a { color: $muted; }
+  .sep { margin: 0 0.4em; }
+}
+
+/* ---------- text ---------- */
+
+p, ul, ol, dl, blockquote, pre, figure, table { margin: 0 0 1.1rem; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $display;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 2rem 0 0.6rem;
+  text-wrap: balance;
+}
+h1 { font-size: 1.75rem; margin-top: 1.5rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+h4, h5, h6 { font-size: 1rem; font-style: italic; }
+
+a {
+  color: $link;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  &:visited { color: $visited; }
+  &:hover { color: #c00; }
+}
+
+ul, ol { padding-left: 1.5rem; margin-left: 0; }
+li { margin: 0 0 0.25rem; line-height: 1.55; }
+li > ul, li > ol { margin: 0.25rem 0 0; }
+
+strong { font-weight: 700; }
+
+hr {
+  border: 0;
+  text-align: center;
+  margin: 2rem 0;
+  height: auto;
+  &::after { content: "* * *"; letter-spacing: 0.4em; color: $muted; }
+}
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 2px solid $rule;
+  color: inherit;
+  > :last-child { margin-bottom: 0; }
+}
+
+img, video, svg { max-width: 100%; height: auto; }
+iframe { max-width: 100%; border: 0; }
+iframe[src*="youtube"], iframe[src*="vimeo"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+img { vertical-align: middle; }
+figcaption { font-size: 0.85rem; color: $muted; margin-top: 0.3rem; }
+
+sup, sub { line-height: 0; }
+
+::selection { background: #ffef9f; }
+
+/* ---------- code ---------- */
+
+code, pre, kbd, samp { font-family: $mono; font-size: 0.82em; }
+
+code {
+  background: $wash;
+  padding: 0.1em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: $wash;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  > code { background: none; padding: 0; font-size: 1em; }
+}
+
+/* ---------- tables ---------- */
+
+table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+th, td {
+  padding: 0.3rem 0.8rem 0.3rem 0;
+  text-align: left;
+  border-bottom: 1px solid $rule;
+  vertical-align: top;
+}
+th { border-bottom-color: inherit; font-weight: 700; }
+
+.actual-table table { margin: 0 0 1.1rem; }
+.actual-table th, .actual-table td { padding: 0.3rem 0.8rem 0.3rem 0; border-right: 0; }
+.actual-table th { background: none; }
+
+/* ---------- posts ---------- */
+
+.post-title { margin: 1rem 0 0.2rem; }
+
+.post-meta {
+  color: $muted;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 1.75rem;
+}
+
+.post-content {
+  > h2, > h3 {
+    a { color: inherit; text-decoration: none; }
   }
 }
 
-// Our variables
-$base-font-family: "Raleway",Arial,sans-serif;
-$base-font-size:   16px;
-$small-font-size:  $base-font-size * 0.875;
-$base-line-height: 1.5;
+// table of contents, like a book's contents page
+#toc {
+  list-style: none;
+  counter-reset: chapter;
+  margin: 0 0 2rem;
+  padding: 0.9rem 0 0.6rem;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid $rule;
+  font-size: 0.95rem;
 
-$spacing-unit:     30px;
+  &::before {
+    content: "Contents";
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    color: $muted;
+  }
 
-$text-color:       #111;
-$background-color: #fdfdfd;
-$brand-color:      #2a7ae2;
+  li { margin: 0; line-height: 1.5; }
 
-$grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
-$blue-color:     #a6b1c5;
+  > li {
+    counter-increment: chapter;
+    padding: 0.15rem 0 0.15rem 2rem;
+    position: relative;
 
-// Width of the content area
-$content-width:    800px;
+    &::before {
+      content: counter(chapter, upper-roman) ".";
+      position: absolute;
+      left: 0;
+      width: 1.6rem;
+      color: $muted;
+      font-variant-numeric: tabular-nums;
+    }
+  }
 
-$on-palm:          600px;
-$on-laptop:        800px;
+  a, a:visited { color: inherit; text-decoration: none; }
+  a:hover { color: $link; text-decoration: underline; }
 
-
-
-// Using media queries with like this:
-// @include media-query($on-palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit / 2;
-//         padding-left: $spacing-unit / 2;
-//     }
-// }
-@mixin media-query($device) {
-  @media screen and (max-width: $device) {
-    @content;
+  ul {
+    list-style: none;
+    margin: 0.1rem 0 0.2rem;
+    padding-left: 0;
+    font-size: 0.9em;
+    li { padding: 0.05rem 0; }
+    a, a:visited { color: $muted; font-style: italic; }
+    a:hover { color: $link; }
   }
 }
 
+// drop cap, set like a framed woodblock initial
+.post-content > p:first-of-type::first-letter {
+  float: left;
+  font-family: $display;
+  font-weight: 700;
+  font-size: 3.1em;
+  line-height: 0.9;
+  padding: 0.04em 0.16em 0.02em;
+  margin: 0.14em 0.5rem 0 0;
+  border: 5px double currentColor;
+  // engraver's hatching behind the letter
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(128, 128, 128, 0.5) 0 1px,
+      transparent 1px 4px);
+  text-shadow: 0 0 0.6px currentColor, 0.02em 0.02em 0 currentColor;
+}
 
+.MathJax_Display, .MathJax_SVG_Display { overflow-x: auto; overflow-y: hidden; }
 
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-"base",
-"layout",
-"syntax-highlighting",
-"minima"
-;
+/* ---------- index ---------- */
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+
+  > li {
+    margin: 0 0 2rem;
+    padding: 0;
+    line-height: inherit;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin: 0;
+    a { color: inherit; &:visited { color: $muted; } &:hover { color: $link; } }
+  }
+
+  .post-meta { margin: 0.1rem 0 0.4rem; }
+  .content { color: inherit; font-size: 0.95rem; p { margin-bottom: 0.6rem; } }
+}
+
+/* ---------- archive / category ---------- */
+
+.well {
+  h1, h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+  ul { list-style: none; padding: 0; }
+  li { margin: 0 0 0.15rem; }
+  li > span {
+    display: inline-block;
+    min-width: 3.6rem;
+    color: $muted;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------- go-top ---------- */
+
+#gotop {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.9rem;
+  color: $muted;
+  background: transparent;
+  border: 1px solid $rule;
+  cursor: pointer;
+  &:hover { color: inherit; border-color: inherit; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .wrapper, .header, .footer { padding-left: 1rem; padding-right: 1rem; }
+  .header { padding-top: 1rem; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.25rem; }
+  .post-content > p:first-of-type::first-letter { font-size: 2.7em; border-width: 4px; }
+  pre { margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; }
+  .highlight { margin-left: -1rem; margin-right: -1rem; }
+  #gotop { display: none; }
+}
+
+@media print {
+  .header, .footer, #gotop { display: none; }
+  body { font-size: 11pt; }
+  a { color: inherit; }
+}
+
+@import "syntax-highlighting";

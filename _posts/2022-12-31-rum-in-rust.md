@@ -93,7 +93,7 @@ map or list at once.
 
 That is, I'd like to be able to do:
 
-```
+```rust
 let reader = std::io::BufReader::new(file);
 let segment: Segment = serde_json::from_reader(reader).expect("segment");
 segments.insert(p.to_str().expect("valid path").to_string(), segment);
@@ -102,7 +102,7 @@ segments.insert(p.to_str().expect("valid path").to_string(), segment);
 But `segments` needs to be shared across threads, so I put it in
 `Arc<RwLock<T>>`:
 
-```
+```rust
 let reader = std::io::BufReader::new(file);
 let segment: Segment = serde_json::from_reader(reader).expect("segment");
 // we don't lock until AFTER we have already loaded the structure
@@ -115,7 +115,7 @@ which must take an entire copy of the structure. Here's an example where
 `ArcSwap` works really well, switching out a lightweight configuration
 file in a watcher:
 
-```
+```rust
 // initial_config is just a simple map
 let config = Arc::new(ArcSwap::from_pointee(initial_config));
 let c_config = Arc::clone(&config);
@@ -135,7 +135,7 @@ too, it is, and somewhat worse because it will keep _all_ old copies until
 gone](https://docs.rs/rcu-clean/latest/rcu_clean/#cleaning) (not what we
 expect for long-lived data structure like in my case).
 
-```
+```rust
 let reader = std::io::BufReader::new(file);
 let segment: Segment = serde_json::from_reader(reader).expect("segment");
 // no lock, but is actually copying whole map to just change one segment
