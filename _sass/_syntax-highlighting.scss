@@ -44,30 +44,30 @@
   .c, .ch, .cm, .c1, .cs, .cd, .cp, .cpf { color: #6e7781; font-style: italic; }
 
   // keywords
-  .k, .kc, .kd, .kn, .kp, .kr, .kv { color: #cf222e; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kv { color: #b83a22; }
 
   // types, classes, constants
   .kt, .nc, .nn, .no, .nl, .ni { color: #953800; }
 
   // functions, decorators
-  .nf, .fm, .nd { color: #8250df; }
+  .nf, .fm, .nd { color: #6a4c93; }
 
   // builtins, attributes
-  .nb, .bp, .na, .py { color: #0550ae; }
+  .nb, .bp, .na, .py { color: #1f3f66; }
 
   // tags, exceptions
   .nt { color: #116329; }
-  .ne { color: #cf222e; }
+  .ne { color: #b83a22; }
 
   // variables
   .nv, .vc, .vg, .vi, .vm { color: #953800; }
 
   // strings
-  .s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss { color: #0a3069; }
-  .se { color: #0550ae; }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss { color: #2f5d8a; }
+  .se { color: #9a6b00; }
 
   // numbers
-  .m, .mb, .mf, .mh, .mi, .mo, .mx, .il { color: #0550ae; }
+  .m, .mb, .mf, .mh, .mi, .mo, .mx, .il { color: #9a6b00; }
 
   // operators and plain names stay in the text color
   .o, .ow, .n, .nx, .w, .p { color: inherit; }
